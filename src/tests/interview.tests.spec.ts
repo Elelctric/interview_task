@@ -3,15 +3,13 @@ import { PublicSite } from '../pages/PublicSite';
 import { generateCaseName } from '../Utils/CaseNameGenerator';
 
 test('First test', async ({ page }) => {
-  //Фактическая версия отличается от ожидаемой из предусловий
-  test.fail();
   const publicSite = new PublicSite(page);
 
   await publicSite.commonPage.open();
   await publicSite.loginPage.login();
 
   await publicSite.commonPage.navigateTo('Администрирование');
-  await publicSite.adminPage.checkLawDepartmentVersion('9.0.43'); //фактическая версия 9.1.44
+  await publicSite.adminPage.checkLawDepartmentVersion('9.1.44');
   
 });
 
